@@ -1,0 +1,15 @@
+def value_iteration_step(values: list, transitions: list, rewards: list, gamma: float) -> list[float]:
+    """
+    Returns one updated floating-point value for every state.
+    """
+    values_new = []
+    for s in range(len(values)):
+        paths = []
+        for a in range(len(rewards[0])):
+            reward = rewards[s][a]
+            tmp = 0
+            for s_next in range(len(values)):
+                tmp += transitions[s][a][s_next] * values[s_next]
+            paths.append(reward + tmp * gamma)
+        values_new.append(max(paths))
+    return values_new
