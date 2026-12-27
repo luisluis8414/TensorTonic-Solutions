@@ -7,9 +7,9 @@ def value_iteration_step(values: list, transitions: list, rewards: list, gamma: 
         paths = []
         for a in range(len(rewards[0])):
             reward = rewards[s][a]
-            tmp = 0
+            expected_value = 0
             for s_next in range(len(values)):
-                tmp += transitions[s][a][s_next] * values[s_next]
-            paths.append(reward + tmp * gamma)
+                expected_value += transitions[s][a][s_next] * values[s_next]
+            paths.append(reward + expected_value * gamma)
         values_new.append(max(paths))
     return values_new
